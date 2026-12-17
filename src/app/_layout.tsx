@@ -36,6 +36,9 @@ export default function RootLayout() {
           <Stack.Screen name="index" options={{ title: 'Kanji' }} />
           <Stack.Screen name="level/[level]" options={{ title: '' }} />
           <Stack.Screen name="kanji/[literal]" options={{ title: '' }} />
+          <Stack.Screen name="quiz/index" options={{ title: 'Quiz' }} />
+          <Stack.Screen name="quiz/session" options={{ title: '', gestureEnabled: false }} />
+          <Stack.Screen name="weak" options={{ title: 'Weak kanji' }} />
         </Stack>
       </SQLiteProvider>
     </Suspense>

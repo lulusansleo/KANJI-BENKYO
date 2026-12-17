@@ -8,7 +8,22 @@ installed on an iPhone without a Mac.
 - `assets/db/kanji.db`: offline database of 2,211 JLPT kanji with readings, English and French meanings,
   and example words. See `data/README.md` for the schema and `data/ATTRIBUTION.md` for sources and licenses.
 - `scripts/build_db.py`: rebuilds the database from the source datasets.
-- `src/app/`: screens (Expo Router). Home (levels) → level grid → kanji detail with audio.
+- `src/app/`: screens (Expo Router). Home (levels) → level grid → kanji detail with audio; quiz setup,
+  quiz session, weak kanji list.
+- `src/lib/fsrs.ts`: FSRS-5 spaced-repetition scheduler. `src/lib/progress.ts`: your progress, stored in a
+  separate `progress.db` so database updates never erase it. `src/lib/quiz.ts`: builds quiz sessions.
+
+## Quizzes
+
+Multiple choice only, no writing. Three kinds of question: kanji → meaning, kanji → reading, word → meaning.
+
+- **Learn** (per level): due reviews first, then new cards. A card counts as learned, and stops appearing here,
+  once you get it right twice in a row (three times in a row if you ever missed it).
+- **Weak spots**: only cards you have missed and not yet learned. The Weak kanji screen lists them.
+- **Overall revision**: everything you have seen, learned cards included, least remembered first.
+  Missing a learned card here puts it back into Learn.
+
+A missed card comes back once at the end of the same session.
 
 ## Run it on your iPhone (no Mac needed)
 
